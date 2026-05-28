@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No News</title>
+  <meta name="description" content="No News — live electronic act from Naarm / Melbourne. Humanised electronic music." />
+  <meta property="og:title" content="No News" />
+  <meta property="og:description" content="Live electronic act from Naarm / Melbourne." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #4a7c59;
+      --green-bright: #5c9c6e;
+      --green-dim: #2e4d38;
+      --black: #080a08;
+      --off-black: #0e110e;
+      --surface: #111411;
+      --border: #1e251e;
+      --silver: #a8b0a8;
+      --silver-dim: #5a625a;
+      --white: #e8ede8;
+      --white-dim: #9aa09a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: linear-gradient(to bottom, rgba(8,10,8,0.95) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-bright);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74, 124, 89, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 60%, rgba(74, 124, 89, 0.06) 0%, transparent 70%),
+        var(--black);
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--green-bright);
+    }
+
+    .hero-title {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(64px, 12vw, 160px);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--silver-dim);
+      letter-spacing: 0.05em;
+      max-width: 420px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-scroll span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--silver-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 120px 40px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--green-bright);
+    }
+
+    /* ─── RELEASE ─── */
+    .release {
+      background: var(--off-black);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .release-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .release-artwork {
+      position: relative;
+    }
+
+    .artwork-frame {
+      aspect-ratio: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artwork-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0e1a10 0%, #1a2e1e 40%, #0a140c 100%);
+      position: relative;
+    }
+
+    .artwork-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(74, 124, 89, 0.04) 2px,
+        rgba(74, 124, 89, 0.04) 4px
+      );
+    }
+
+    .artwork-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--green-dim);
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .artwork-badge {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background: var(--green);
+      color: var(--black);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+    }
+
+    .release-info {
+    }
+
+    .release-type {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 16px;
+    }
+
+    .release-title {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .release-artist {
+      font-size: 14px;
+      color: var(--silver-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .release-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--white-dim);
+      margin-bottom: 40px;
+    }
+
+    .release-date::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .release-desc {
+      font-size: 15px;
+      color: var(--silver-dim);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-bright);
+      border-color: var(--green-bright);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--silver);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--silver-dim);
+      color: var(--white);
+    }
+
+    /* ─── ABOUT ─── */
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-meta {
+      position: sticky;
+      top: 120px;
+    }
+
+    .about-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .about-location {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      margin-bottom: 40px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+    }
+
+    .tag-green {
+      border-color: var(--green-dim);
+      color: var(--green-bright);
+    }
+
+    .about-text {
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--white-dim);
+      margin-bottom: 24px;
+    }
+
+    .about-text p strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .about-text p:first-child {
+      font-size: 20px;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .about-quote {
+      margin: 48px 0;
+      padding: 32px;
+      border-left: 2px solid var(--green);
+      background: var(--off-black);
+    }
+
+    .about-quote p {
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--silver);
+      margin: 0 !important;
+    }
+
+    /* ─── DATES ─── */
+    .dates {
+      background: var(--off-black);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dates-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .dates-list {
+      list-style: none;
+    }
+
+    .dates-list li {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .dates-list li:last-child {
+      border-bottom: none;
+    }
+
+    .date-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--green-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .date-info {
+    }
+
+    .date-event {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .date-location {
+      font-size: 13px;
+      color: var(--silver-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .date-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid;
+    }
+
+    .date-status.sold-out {
+      color: var(--silver-dim);
+      border-color: var(--border);
+    }
+
+    .date-status.upcoming {
+      color: var(--green-bright);
+      border-color: var(--green-dim);
+    }
+
+    /* ─── LISTEN ─── */
+    .listen-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .listen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .platform-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 28px;
+      background: var(--off-black);
+      text-decoration: none;
+      transition: background 0.2s;
+      min-height: 140px;
+    }
+
+    .platform-card:hover {
+      background: var(--surface);
+    }
+
+    .platform-card:hover .platform-arrow {
+      transform: translate(3px, -3px);
+      color: var(--green-bright);
+    }
+
+    .platform-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      margin-bottom: 12px;
+    }
+
+    .platform-label {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .platform-arrow {
+      font-size: 18px;
+      color: var(--silver-dim);
+      align-self: flex-end;
+      transition: all 0.2s;
+    }
+
+    /* ─── CONNECT / SOCIALS ─── */
+    .connect {
+      background: var(--off-black);
+      border-top: 1px solid var(--border);
+    }
+
+    .connect-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .connect-text h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .connect-text p {
+      font-size: 15px;
+      color: var(--silver-dim);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .social-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-list a:hover {
+      border-color: var(--green-dim);
+      background: var(--off-black);
+    }
+
+    .social-list a:hover .social-arrow {
+      transform: translate(3px, -3px);
+      color: var(--green-bright);
+    }
+
+    .social-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+
+    .social-handle {
+      font-size: 12px;
+      color: var(--silver-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .social-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-arrow {
+      font-size: 16px;
+      color: var(--silver-dim);
+      transition: all 0.2s;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 48px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--silver-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-location {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+    }
+
+    /* ─── DIVIDER LINE ─── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 0 24px 80px;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .release-grid,
+      .about-grid,
+      .connect-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-meta {
+        position: static;
+      }
+
+      .dates-list li {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .date-status {
+        align-self: start;
+      }
+
+      footer {
+        padding: 32px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">No News</a>
+    <ul class="nav-links">
+      <li><a href="#release">Release</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li><a href="#listen">Listen</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Naarm / Melbourne</div>
+      <h1 class="hero-title">No<br>News</h1>
+      <p class="hero-sub">Humanised electronic music.</p>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- RELEASE -->
+  <section class="release" id="release">
+    <div class="release-inner">
+      <div class="section-label">Upcoming Release</div>
+      <div class="release-grid">
+        <div class="release-artwork">
+          <div class="artwork-frame">
+            <div class="artwork-placeholder">
+              <span class="artwork-text">Artwork<br>Coming Soon</span>
+            </div>
+          </div>
+          <div class="artwork-badge">Out 23 June</div>
+        </div>
+        <div class="release-info">
+          <div class="release-type">Single</div>
+          <h2 class="release-title">Gardens Back<br>to Life</h2>
+          <div class="release-artist">No News feat. Lil Ket</div>
+          <div class="release-date">23 June 2026</div>
+          <p class="release-desc">
+            The first single from the debut EP <em>Incantations</em>. Raw, physical, live-built electronic music from the underground up.
+          </p>
+          <div class="btn-group">
+            <a href="https://nonewsmusic.bandcamp.com" target="_blank" rel="noopener" class="btn btn-primary">Pre-save / Listen</a>
+            <a href="https://soundcloud.com/no-news-music" target="_blank" rel="noopener" class="btn btn-outline">SoundCloud</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="section-label">About</div>
+      <div class="about-grid">
+        <div class="about-meta">
+          <div class="about-name">No News</div>
+          <div class="about-location">Naarm · Melbourne, AU</div>
+          <div class="about-tags">
+            <span class="tag tag-green">Live Electronic</span>
+            <span class="tag tag-green">Humanised</span>
+            <span class="tag">Underground</span>
+            <span class="tag">Club</span>
+            <span class="tag">Chainmail</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <p>No News are a Melbourne-based live electronic duo — Sonny Puglisi and Cam Tonkin — building something that sounds like nothing else in the room.</p>
+          <p>
+            The live show is the anchor. <strong>High energy, physically demanding, musically precise</strong> — a punk attitude applied to electronic music. They cross genre lines without asking for permission, pulling in underground rap, club textures, and raw analogue energy into sets that feel loose and instinctive even when they're technically exact.
+          </p>
+          <p>
+            The visual world is built around chainmail, movement, dark spaces, and a 1988 Ford Falcon XF with a green stripe. It's Mortal Kombat characters who make abstract dance music. The mystery is intentional. The chaos is controlled.
+          </p>
+          <div class="about-quote">
+            <p>"We want to feel like we're not playing the same set for 10 years."</p>
+          </div>
+          <p>
+            The debut EP <em>Incantations</em> drops <strong>14 July 2026</strong>, preceded by the single <em>Gardens Back to Life</em> on <strong>23 June</strong>. Each track carries its own world — a golf record sampled into a dance floor weapon, a cover rebuilt from the ground up, a voice memo turned into something you don't expect.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SHOWS -->
+  <section class="dates" id="shows">
+    <div class="dates-inner">
+      <div class="section-label">Shows</div>
+      <ul class="dates-list">
+        <li>
+          <div class="date-date">18 Jul 2026</div>
+          <div class="date-info">
+            <div class="date-event">Night Cat — EP Launch</div>
+            <div class="date-location">Johnston St, Fitzroy — Melbourne, AU</div>
+          </div>
+          <div class="date-status upcoming">Upcoming</div>
+        </li>
+        <li>
+          <div class="date-date">TBC 2026</div>
+          <div class="date-info">
+            <div class="date-event">Strawberry Fields Festival</div>
+            <div class="date-location">Victoria, AU</div>
+          </div>
+          <div class="date-status upcoming">Booked</div>
+        </li>
+        <li>
+          <div class="date-date">Past</div>
+          <div class="date-info">
+            <div class="date-event">Night Cat — Gardens Back to Life (live)</div>
+            <div class="date-location">Fitzroy, Melbourne, AU</div>
+          </div>
+          <div class="date-status sold-out">Sold Out</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section id="listen">
+    <div class="listen-inner">
+      <div class="section-label">Listen</div>
+      <div class="listen-grid">
+        <a href="https://open.spotify.com/artist/nonewsmusic" target="_blank" rel="noopener" class="platform-card">
+          <div>
+            <div class="platform-name">Stream</div>
+            <div class="platform-label">Spotify</div>
+          </div>
+          <div class="platform-arrow">↗</div>
+        </a>
+        <a href="https://nonewsmusic.bandcamp.com" target="_blank" rel="noopener" class="platform-card">
+          <div>
+            <div class="platform-name">Buy / Stream</div>
+            <div class="platform-label">Bandcamp</div>
+          </div>
+          <div class="platform-arrow">↗</div>
+        </a>
+        <a href="https://soundcloud.com/no-news-music" target="_blank" rel="noopener" class="platform-card">
+          <div>
+            <div class="platform-name">Stream</div>
+            <div class="platform-label">SoundCloud</div>
+          </div>
+          <div class="platform-arrow">↗</div>
+        </a>
+        <a href="https://music.apple.com" target="_blank" rel="noopener" class="platform-card">
+          <div>
+            <div class="platform-name">Stream</div>
+            <div class="platform-label">Apple Music</div>
+          </div>
+          <div class="platform-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="connect" id="connect">
+    <div class="connect-inner">
+      <div class="section-label">Connect</div>
+      <div class="connect-grid">
+        <div class="connect-text">
+          <h2>Stay in<br>the world.</h2>
+          <p>Follow along for content, releases, and whatever else is happening. No filler.</p>
+        </div>
+        <ul class="social-list">
+          <li>
+            <a href="https://www.instagram.com/nonewsmusic" target="_blank" rel="noopener">
+              <div>
+                <div class="social-name">Instagram</div>
+                <div class="social-handle">@nonewsmusic</div>
+              </div>
+              <div class="social-right">
+                <span class="social-arrow">↗</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@nonewsmusic" target="_blank" rel="noopener">
+              <div>
+                <div class="social-name">TikTok</div>
+                <div class="social-handle">@nonewsmusic</div>
+              </div>
+              <div class="social-right">
+                <span class="social-arrow">↗</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@nonewsmusic" target="_blank" rel="noopener">
+              <div>
+                <div class="social-name">YouTube</div>
+                <div class="social-handle">No News</div>
+              </div>
+              <div class="social-right">
+                <span class="social-arrow">↗</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/nonewsmusic" target="_blank" rel="noopener">
+              <div>
+                <div class="social-name">Facebook</div>
+                <div class="social-handle">No News Music</div>
+              </div>
+              <div class="social-right">
+                <span class="social-arrow">↗</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:nonews.adl@gmail.com">
+              <div>
+                <div class="social-name">Bookings & Press</div>
+                <div class="social-handle">nonews.adl@gmail.com</div>
+              </div>
+              <div class="social-right">
+                <span class="social-arrow">↗</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">No News</div>
+      <div class="footer-copy">© 2026 No News. All rights reserved.</div>
+      <div class="footer-location">Naarm / Melbourne</div>
+    </div>
+  </footer>
+
+</body>
+</html>
